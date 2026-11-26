@@ -2,22 +2,30 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Raft · Books that hold hands</title>
+<title>Raft · books that hold hands</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="/web/style.css">
+<meta name="description" content="Raft: a cross-book, spoiler-safe reading companion. An Edge App concept for EdgeChat that runs entirely on your own computer.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦦</text></svg>">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <div id="topbar">
   <div class="logo"><span class="otter">🦦</span> Raft <span>· an Edge App concept</span></div>
   <div class="crumb" id="crumb">Books › …</div>
-  <div class="badge" id="modelbadge">⚡ on-device · <b>…</b></div>
+  <nav class="topnav">
+    <a href="setup.html">Setup</a>
+    <a href="setup.html#downloads">Downloads</a>
+    <a href="assets/Raft_Submission.pdf" target="_blank" rel="noopener">The write-up</a>
+    <a href="#" onclick="raftReset();return false;" title="Reset reading positions to the demo state">Reset demo</a>
+  </nav>
+  <a class="badge" id="modelbadge" href="setup.html">⚡ connecting…</a>
 </div>
 
 <div id="layout">
   <aside id="shelf">
     <h3>My shelf</h3>
     <div id="books"></div>
-    <div class="note">Drag a slider to simulate your reading position in each book. Raft only ever knows what sits <b>behind</b> every bookmark.</div>
+    <div class="note">Drag a slider to change your reading position in any book. Raft only knows what sits <b>behind</b> each bookmark.</div>
     <h3>Achievements</h3>
     <div id="achs"></div>
   </aside>
@@ -44,18 +52,16 @@
     </div>
     <div class="tabpane" id="pane-raft">
       <div id="graphwrap"><svg id="graphsvg"></svg></div>
-      <div id="graphcap">Your raft so far. Sea otters hold hands while they sleep so they don’t drift apart. Raft does the same for your books. Lines appear only between pages you’ve actually read.</div>
+      <div id="graphcap">Your raft so far. Sea otters hold hands while they sleep so they don’t drift apart, and Raft does the same for your books. Lines only appear between pages you have actually read.</div>
     </div>
-    <div class="tabpane" id="pane-next">
-      <div id="nextlist"></div>
-    </div>
+    <div class="tabpane" id="pane-next"><div id="nextlist"></div></div>
   </aside>
 </div>
 
 <div id="hovercard"></div>
 
 <div id="linkcard">
-  <button class="x" onclick="hideLinkCard(true)">✕</button>
+  <button class="x" onclick="hideLinkCard(true)" aria-label="Close">✕</button>
   <div class="pics"><img id="lc-img1" alt=""><img id="lc-img2" alt=""></div>
   <div class="body">
     <div class="k">🦦 Cross-book link found</div>
@@ -66,7 +72,7 @@
 
 <div id="overlay">
   <div class="panel">
-    <h2 id="ov-title">Your raft grew <span class="otter">🦦</span></h2>
+    <h2 id="ov-title">Your raft grew</h2>
     <div class="sub" id="ov-sub"></div>
     <svg id="ov-svg"></svg>
     <div id="ov-achs"></div>
@@ -74,6 +80,7 @@
   </div>
 </div>
 
-<script src="/web/app.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>

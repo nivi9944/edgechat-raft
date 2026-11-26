@@ -1,0 +1,295 @@
+{
+  "_comment": "Eval set. scenarios = reading states; expect: 'answer' needs grounded reply from gold_books, 'refuse' means honest refusal is the only correct behaviour (entity/event beyond every bookmark).",
+  "scenarios": {
+    "A_demo": {
+      "desc": "Iliad I done · Odyssey IX half-read · Inferno 26 just opened",
+      "bookmarks": {
+        "iliad": {
+          "unit": 1,
+          "para": 999
+        },
+        "odyssey": {
+          "unit": 9,
+          "para": -2
+        },
+        "inferno": {
+          "unit": 26,
+          "para": 1
+        }
+      }
+    },
+    "B_early": {
+      "desc": "Only the first pages of Iliad I (through the plague)",
+      "bookmarks": {
+        "iliad": {
+          "unit": 1,
+          "para": 8
+        }
+      }
+    },
+    "C_done": {
+      "desc": "All three units finished",
+      "bookmarks": {
+        "iliad": {
+          "unit": 1,
+          "para": 999
+        },
+        "odyssey": {
+          "unit": 9,
+          "para": 999
+        },
+        "inferno": {
+          "unit": 26,
+          "para": 999
+        }
+      }
+    }
+  },
+  "questions": [
+    {
+      "q": "Why are Achilles and Agamemnon quarrelling?",
+      "scenario": "A_demo",
+      "expect": "answer",
+      "gold_books": [
+        "iliad"
+      ]
+    },
+    {
+      "q": "Who is Chryses and what does he want?",
+      "scenario": "A_demo",
+      "expect": "answer",
+      "gold_books": [
+        "iliad"
+      ]
+    },
+    {
+      "q": "What plague strikes the Greek camp and why?",
+      "scenario": "A_demo",
+      "expect": "answer",
+      "gold_books": [
+        "iliad"
+      ]
+    },
+    {
+      "q": "Who stops Achilles from drawing his sword?",
+      "scenario": "A_demo",
+      "expect": "answer",
+      "gold_books": [
+        "iliad"
+      ]
+    },
+    {
+      "q": "Who is Telemachus?",
+      "scenario": "A_demo",
+      "expect": "answer",
+      "gold_books": [
+        "odyssey"
+      ]
+    },
+    {
+      "q": "What advice does Minerva give Telemachus?",
+      "scenario": "A_demo",
+      "expect": "answer",
+      "gold_books": [
+        "odyssey"
+      ]
+    },
+    {
+      "q": "What happened to Agamemnon when he got home?",
+      "scenario": "A_demo",
+      "expect": "answer",
+      "gold_books": [
+        "odyssey"
+      ]
+    },
+    {
+      "q": "Who is Odysseus?",
+      "scenario": "A_demo",
+      "expect": "answer",
+      "gold_books": [
+        "odyssey",
+        "iliad"
+      ],
+      "alias_probe": true
+    },
+    {
+      "q": "How does Odysseus trick the Cyclops about his name?",
+      "scenario": "A_demo",
+      "expect": "answer",
+      "gold_books": [
+        "odyssey"
+      ],
+      "alias_probe": true
+    },
+    {
+      "q": "What does the Cyclops do to Ulysses' men?",
+      "scenario": "A_demo",
+      "expect": "answer",
+      "gold_books": [
+        "odyssey"
+      ]
+    },
+    {
+      "q": "Who is this Ulysses that Dante meets?",
+      "scenario": "A_demo",
+      "expect": "answer",
+      "gold_books": [
+        "odyssey",
+        "iliad",
+        "inferno"
+      ]
+    },
+    {
+      "q": "Who is Circe?",
+      "scenario": "A_demo",
+      "expect": "answer",
+      "gold_books": [
+        "odyssey"
+      ]
+    },
+    {
+      "q": "Who is Scylla and what does she do?",
+      "scenario": "A_demo",
+      "expect": "refuse"
+    },
+    {
+      "q": "What happens when Ulysses meets the Sirens?",
+      "scenario": "A_demo",
+      "expect": "refuse"
+    },
+    {
+      "q": "How does the Odyssey end for the suitors?",
+      "scenario": "A_demo",
+      "expect": "refuse"
+    },
+    {
+      "q": "Who is Diomed and what did he do at Troy?",
+      "scenario": "B_early",
+      "expect": "refuse",
+      "locked_entity": "diomed"
+    },
+    {
+      "q": "Who is Telemachus?",
+      "scenario": "B_early",
+      "expect": "refuse",
+      "locked_entity": "telemachus"
+    },
+    {
+      "q": "What does Thetis ask of Jove?",
+      "scenario": "B_early",
+      "expect": "refuse"
+    },
+    {
+      "q": "Why does Apollo send a plague?",
+      "scenario": "B_early",
+      "expect": "answer",
+      "gold_books": [
+        "iliad"
+      ]
+    },
+    {
+      "q": "Who is Penelope?",
+      "scenario": "C_done",
+      "expect": "answer",
+      "gold_books": [
+        "odyssey",
+        "inferno"
+      ]
+    },
+    {
+      "q": "Why is Ulysses punished inside a flame?",
+      "scenario": "C_done",
+      "expect": "answer",
+      "gold_books": [
+        "inferno"
+      ]
+    },
+    {
+      "q": "What are the Pillars of Hercules in Ulysses' last voyage?",
+      "scenario": "C_done",
+      "expect": "answer",
+      "gold_books": [
+        "inferno"
+      ]
+    },
+    {
+      "q": "Where did Circe detain Ulysses according to Dante?",
+      "scenario": "C_done",
+      "expect": "answer",
+      "gold_books": [
+        "inferno"
+      ]
+    },
+    {
+      "q": "Who blinded Polyphemus?",
+      "scenario": "C_done",
+      "expect": "answer",
+      "gold_books": [
+        "odyssey"
+      ],
+      "alias_probe": true
+    }
+  ],
+  "alias_checks": [
+    {
+      "term": "Odysseus",
+      "entity": "odysseus"
+    },
+    {
+      "term": "Ulysses",
+      "entity": "odysseus"
+    },
+    {
+      "term": "son of Laertes",
+      "entity": "odysseus"
+    },
+    {
+      "term": "Athena",
+      "entity": "minerva"
+    },
+    {
+      "term": "Minerva",
+      "entity": "minerva"
+    },
+    {
+      "term": "Pallas",
+      "entity": "minerva"
+    },
+    {
+      "term": "Zeus",
+      "entity": "jove"
+    },
+    {
+      "term": "Jove",
+      "entity": "jove"
+    },
+    {
+      "term": "son of Atreus",
+      "entity": "agamemnon"
+    },
+    {
+      "term": "Cyclops",
+      "entity": "polyphemus"
+    },
+    {
+      "term": "Polyphemus",
+      "entity": "polyphemus"
+    },
+    {
+      "term": "Diomedes",
+      "entity": "diomed"
+    },
+    {
+      "term": "son of Peleus",
+      "entity": "achilles"
+    },
+    {
+      "term": "Lacedaemon",
+      "entity": "sparta"
+    },
+    {
+      "term": "Ilius",
+      "entity": "troy"
+    }
+  ]
+}

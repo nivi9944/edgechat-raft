@@ -177,3 +177,14 @@ body { background: var(--bg); color: var(--ink); height: 100vh; overflow: hidden
 #overlay .ach-pop { display: inline-block; margin: 8px 6px 0; background: #fdf6e3; border: 1px solid var(--gold); border-radius: 999px; padding: 7px 14px; font-size: 12.5px; font-weight: 650; }
 #overlay button.close { margin-top: 14px; background: var(--ink); color: #fff; border: 0; border-radius: 999px; padding: 11px 26px; font-weight: 650; cursor: pointer; }
 .otter { font-size: 26px; }
+
+/* ---------- static-site additions ---------- */
+.topnav { display: flex; gap: 4px; margin-left: 18px; }
+.topnav a { color: var(--ink-soft); text-decoration: none; font-size: 13px; font-weight: 600; padding: 6px 10px; border-radius: 8px; }
+.topnav a:hover { background: var(--accent-soft); color: var(--ink); }
+a.badge { text-decoration: none; }
+#topbar .badge.ok { background: #e4f4e8; color: #22693a; }
+#topbar .badge.ok b { color: #174d2a; }
+#topbar .badge.warn { background: #fdf2dc; color: #8a6116; }
+#topbar .badge.warn b { color: #6a4a10; }
+#send:disabled { opacity: .55; cursor: wait; }

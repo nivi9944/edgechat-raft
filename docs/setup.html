@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Raft · setup</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦦</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body class="doc">
+<div id="topbar">
+  <div class="logo"><span class="otter">🦦</span> Raft <span>· setup</span></div>
+  <nav class="topnav">
+    <a href="./">Open the reader</a>
+    <a href="#downloads">Downloads</a>
+    <a href="eval.html">Run the evaluation</a>
+    <a href="assets/Raft_Submission.pdf" target="_blank" rel="noopener">The write-up</a>
+  </nav>
+</div>
+
+<main class="docmain">
+  <section class="hero">
+    <h1>Two minutes to a reading companion that never leaves your computer</h1>
+    <p>Raft already works in this browser: the books, the spoiler gate, the hover cards and the constellation all run on this page.
+      For full answers in the <b>Margin</b> chat, connect a small language model that runs locally through Ollama. Nothing you read or ask is sent anywhere.</p>
+  </section>
+
+  <section class="card status" id="status">
+    <h2>Your computer, right now</h2>
+    <div class="checks">
+      <div class="check" id="c-browser"><span class="dot"></span><div><b>This browser</b><small>Books, gate and constellation</small></div></div>
+      <div class="check" id="c-ollama"><span class="dot"></span><div><b>Ollama</b><small>checking…</small></div></div>
+      <div class="check" id="c-model"><span class="dot"></span><div><b>Model</b><small>checking…</small></div></div>
+    </div>
+    <button class="btn" id="recheck">Check again</button>
+  </section>
+
+  <section class="steps">
+    <div class="card step">
+      <div class="n">1</div>
+      <h3>Install Ollama</h3>
+      <p>The free, open-source runtime for local models. About 1 GB on Windows, macOS and Linux.</p>
+      <a class="btn" href="https://ollama.com/download" target="_blank" rel="noopener">Download Ollama ↗</a>
+      <p class="small">Already installed? Skip to step 2. The Windows script below installs it for you if it is missing.</p>
+    </div>
+    <div class="card step">
+      <div class="n">2</div>
+      <h3>Run the Raft setup script</h3>
+      <p>It allows this website to talk to your local Ollama (an <code>OLLAMA_ORIGINS</code> setting), restarts Ollama and downloads the model, about 2 GB once.</p>
+      <div class="row">
+        <a class="btn" href="downloads/raft-setup-windows.bat" download>Windows (.bat)</a>
+        <a class="btn ghost" href="downloads/raft-setup-mac-linux.sh" download>macOS / Linux (.sh)</a>
+      </div>
+      <p class="small">Windows: double-click the file. If SmartScreen asks, choose <i>More info → Run anyway</i>. macOS/Linux: <code>sh raft-setup-mac-linux.sh</code></p>
+    </div>
+    <div class="card step">
+      <div class="n">3</div>
+      <h3>Come back and read</h3>
+      <p>Press <b>Check again</b> above. When all three dots are green, open the reader. If your browser asks to let this site use devices on your local network, allow it: that is how the page reaches Ollama on your own machine.</p>
+      <a class="btn" href="./">Open the reader →</a>
+    </div>
+  </section>
+
+  <section class="card" id="downloads">
+    <h2>Downloads</h2>
+    <table class="dl">
+      <tr><td><b>Windows setup</b><small>Installs Ollama if missing, allows this site, pulls the model</small></td><td><a class="btn small" href="downloads/raft-setup-windows.bat" download>raft-setup-windows.bat</a></td></tr>
+      <tr><td><b>macOS / Linux setup</b><small>Same steps for Unix shells</small></td><td><a class="btn small" href="downloads/raft-setup-mac-linux.sh" download>raft-setup-mac-linux.sh</a></td></tr>
+      <tr><td><b>Ollama</b><small>Official installer from ollama.com</small></td><td><a class="btn small ghost" href="https://ollama.com/download" target="_blank" rel="noopener">ollama.com/download ↗</a></td></tr>
+      <tr><td><b>Full source code</b><small>Repo zip: offline reader, Python version, pack builder, evaluation</small></td><td><a class="btn small ghost" id="zip" href="#">Download .zip</a></td></tr>
+      <tr><td><b>The write-up (PDF)</b><small>How the idea came from the talk, the build, the numbers</small></td><td><a class="btn small ghost" href="assets/Raft_Submission.pdf" download>Raft_Submission.pdf</a></td></tr>
+      <tr><td><b>Demo video</b><small>The full walkthrough</small></td><td><a class="btn small ghost" href="assets/raft_demo.mp4" download>raft_demo.mp4</a></td></tr>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>Advanced</h2>
+    <p>Defaults work for almost everyone. Change these only if Ollama runs elsewhere or you prefer another model.</p>
+    <div class="row form">
+      <label>Ollama address <input id="host"></label>
+      <label>Model <input id="model"></label>
+      <button class="btn" id="savecfg">Save</button>
+    </div>
+    <p class="small">Smaller and faster: <code>qwen2.5:1.5b</code>. Better answers on a strong machine: <code>qwen2.5:7b</code>. Pull any of them with <code>ollama pull &lt;name&gt;</code>.</p>
+  </section>
+
+  <section class="card">
+    <h2>Fully offline, no website at all</h2>
+    <p>Download the source zip, unzip it, and run <code>python app.py</code> in the folder (Python 3.10 or newer, no packages needed). Then open <code>http://127.0.0.1:8777</code>. The same reader works without any internet connection.</p>
+  </section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  const CFG_KEY = "raft.cfg", DEF = { host: "http://localhost:11434", model: "qwen2.5:3b" };
+  const cfg = () => Object.assign({}, DEF, JSON.parse(localStorage.getItem(CFG_KEY) || "{}"));
+  const $ = (s) => document.querySelector(s);
+  function set(id, state, text) {
+    const el = $(id); el.className = "check " + state;
+    if (text) el.querySelector("small").textContent = text;
+  }
+  async function check() {
+    const c = cfg();
+    set("#c-browser", "ok", "Working: books, gate and constellation run here");
+    set("#c-ollama", "wait", "checking…"); set("#c-model", "wait", "checking…");
+    const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 3000);
+    try {
+      const r = await fetch(c.host.replace(/\/$/, "") + "/api/tags", { signal: ctl.signal });
+      const d = await r.json();
+      const names = (d.models || []).map((m) => m.name);
+      set("#c-ollama", "ok", "Running and reachable from this page");
+      if (names.includes(c.model)) set("#c-model", "ok", c.model + " is ready");
+      else set("#c-model", "bad", c.model + " not pulled yet. Run the setup script, or: ollama pull " + c.model);
+    } catch (e) {
+      set("#c-ollama", "bad", "Not reachable. Install it, then run the setup script so this site is allowed.");
+      set("#c-model", "bad", "Needs Ollama first");
+    } finally { clearTimeout(t); }
+  }
+  $("#recheck").addEventListener("click", check);
+  $("#host").value = cfg().host; $("#model").value = cfg().model;
+  $("#savecfg").addEventListener("click", () => {
+    localStorage.setItem(CFG_KEY, JSON.stringify({ host: $("#host").value.trim() || DEF.host, model: $("#model").value.trim() || DEF.model }));
+    check();
+  });
+  // repo zip link derived from the site address (user.github.io/repo)
+  const host = location.hostname.split(".")[0], repo = location.pathname.split("/")[1] || "edgechat-raft";
+  $("#zip").href = location.hostname.endsWith("github.io")
+    ? `https://github.com/${host}/${repo}/archive/refs/heads/main.zip` : "https://github.com/";
+  check();
+})();
+</script>
+</body>
+</html>

@@ -1,9 +1,4 @@
 {
-  "_comment": "Runtime configuration - edit this, not the code.",
-  "ollama_host": "http://localhost:11434",
-  "model": "qwen2.5:3b",
-  "force_fallback": false,
-  "top_k": 6,
   "host": "127.0.0.1",
   "port": 8777
 }

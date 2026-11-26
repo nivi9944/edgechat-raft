@@ -1,0 +1,40 @@
+/* Setup and evaluation pages: same EdgeChat-like palette as the reader */
+body.doc { height: auto; overflow: auto; }
+.docmain { max-width: 980px; margin: 0 auto; padding: 28px 22px 80px; }
+.hero h1 { font-size: 28px; line-height: 1.25; }
+.hero p { font-size: 15px; line-height: 1.65; color: var(--ink-soft); margin-top: 10px; max-width: 760px; }
+.card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px 22px; margin-top: 18px; }
+.card h2 { font-size: 18px; margin-bottom: 8px; }
+.card h3 { font-size: 16px; margin: 6px 0 6px; }
+.card p { font-size: 14px; line-height: 1.6; color: var(--ink-soft); }
+.small { font-size: 12.5px !important; margin-top: 8px; }
+code { background: var(--accent-soft); border-radius: 6px; padding: 1px 6px; font-size: 12.5px; color: var(--ink); }
+.btn { display: inline-block; background: var(--accent); color: #fff; border: 0; border-radius: 12px; padding: 10px 16px;
+       font-weight: 700; font-size: 13.5px; text-decoration: none; cursor: pointer; margin-top: 10px; }
+.btn:hover { background: #6a6ec7; }
+.btn.ghost { background: var(--accent-soft); color: var(--ink); }
+.btn.small { padding: 7px 12px; font-size: 12.5px; margin-top: 0; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.step { position: relative; padding-top: 26px; }
+.step .n { position: absolute; top: -12px; left: 20px; width: 30px; height: 30px; border-radius: 999px; background: var(--ink); color: #fff;
+           display: flex; align-items: center; justify-content: center; font-weight: 800; }
+.checks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 8px 0 4px; }
+.check { display: flex; gap: 10px; align-items: flex-start; background: var(--bg); border-radius: 12px; padding: 12px; }
+.check b { display: block; font-size: 14px; } .check small { color: var(--ink-soft); font-size: 12px; line-height: 1.4; }
+.check .dot { width: 12px; height: 12px; border-radius: 999px; background: #c9cbe0; margin-top: 4px; flex: none; }
+.check.ok .dot { background: #3aa35c; } .check.bad .dot { background: #e0a43a; } .check.wait .dot { background: #b5b8d6; animation: pulse 1s infinite; }
+@keyframes pulse { 50% { opacity: .35; } }
+table.dl { width: 100%; border-collapse: collapse; }
+table.dl td { padding: 11px 6px; border-bottom: 1px solid #ededf5; vertical-align: middle; font-size: 14px; }
+table.dl td:last-child { text-align: right; white-space: nowrap; }
+table.dl small { display: block; color: var(--ink-soft); font-size: 12px; margin-top: 2px; }
+.form label { display: flex; flex-direction: column; font-size: 12.5px; color: var(--ink-soft); gap: 4px; }
+.form input { border: 1.5px solid var(--accent-soft); border-radius: 10px; padding: 9px 11px; font-size: 14px; min-width: 240px; color: var(--ink); }
+/* evaluation */
+table.res { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
+table.res th { text-align: left; font-size: 11.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-soft); border-bottom: 2px solid var(--accent-soft); padding: 8px; }
+table.res td { padding: 9px 8px; border-bottom: 1px solid #ededf5; }
+table.res tr.ship td { background: #fdf6e3; font-weight: 650; }
+#log { font: 12px/1.5 ui-monospace, Consolas, monospace; background: var(--bg); border-radius: 12px; padding: 12px; max-height: 340px; overflow: auto; white-space: pre-wrap; margin-top: 12px; color: var(--ink-soft); }
+@media (max-width: 860px) { .steps, .checks { grid-template-columns: 1fr; } }

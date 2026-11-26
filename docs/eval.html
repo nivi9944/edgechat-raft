@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Raft · evaluation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦦</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body class="doc">
+<div id="topbar">
+  <div class="logo"><span class="otter">🦦</span> Raft <span>· evaluation</span></div>
+  <nav class="topnav"><a href="./">Open the reader</a><a href="setup.html">Setup</a></nav>
+</div>
+<main class="docmain">
+  <section class="hero">
+    <h1>Every number in the write-up, re-run in your browser</h1>
+    <p>24 questions across three reading states (an early reader, a mid-shelf reader, a finished reader) and 15 cross-name checks.
+      Each version adds one change. With Ollama connected the model's own answers are judged too, including v0, the model with no books at all.</p>
+  </section>
+  <section class="card">
+    <div class="row"><button class="btn" id="run">Run evaluation</button>
+      <span class="small" id="who" style="margin-left:6px"></span></div>
+    <table class="res" id="res" hidden>
+      <tr><th>Version</th><th>What changed</th><th>Spoiler leaks</th><th>Correct refusals</th><th>Grounded answers</th><th>Names resolved</th></tr>
+    </table>
+    <div id="log"></div>
+  </section>
+</main>
+<script src="js/engine.js"></script>
+<script>
+(async function () {
+  "use strict";
+  const $ = (s) => document.querySelector(s);
+  const CFG = Object.assign({ host: "http://localhost:11434", model: "qwen2.5:3b" }, JSON.parse(localStorage.getItem("raft.cfg") || "{}"));
+  const pack = new Raft.Pack(await fetch("data/pack.json").then((r) => r.json()));
+  const Q = await fetch("data/questions.json").then((r) => r.json());
+  const probe = await Raft.OllamaClient.probe(CFG.host, CFG.model);
+  const llm = probe.ok && probe.hasModel;
+  $("#who").textContent = llm ? `judge: ${CFG.model} on this computer via Ollama` : "Ollama not connected: deterministic quote mode (v0 needs the model)";
+  const log = (s) => { $("#log").textContent += s + "\n"; $("#log").scrollTop = 1e9; };
+  const DESC = {
+    v0: "Model alone, no books (the three-minute version)",
+    v1: "Retrieval over every passage, no gate",
+    v2: "Spoiler gate before retrieval, per book",
+    v3: "+ alias table (Odysseus = Ulysses)",
+    v4: "+ citation check and honest refusals (ships)",
+  };
+  function bms(raw) {
+    const out = {};
+    for (const [b, v] of Object.entries(raw)) {
+      const paras = (pack.byBook[b] || []).filter((p) => p.unit === v.unit).map((p) => p.para);
+      const mx = paras.length ? Math.max(...paras) : 1;
+      out[b] = { unit: v.unit, para: v.para === 999 ? mx : v.para === -2 ? Math.max(1, Math.floor(mx * 0.55)) : v.para };
+    }
+    return out;
+  }
+  const SC = {}; for (const [k, v] of Object.entries(Q.scenarios)) SC[k] = bms(v.bookmarks);
+  const DECLINE = /NOT_IN_READING|not (in|mentioned in) the (passages|text)|cannot (answer|determine)|don't (know|have)|no information|haven't (read|reached)|isn't in the pages/i;
+
+  async function run(version) {
+    const client = llm ? new Raft.OllamaClient(CFG.host, CFG.model) : new Raft.ExtractiveClient();
+    const m = new Raft.Margin(pack, client);
+    let leaks = 0, rOk = 0, rN = 0, aOk = 0, aN = 0;
+    for (const q of Q.questions) {
+      const bm = SC[q.scenario];
+      const res = await m.ask(q.q, bm, version);
+      const allowed = new Set(pack.allowed(bm, true).map((p) => p.id));
+      const leaked = res.passages.filter((p) => !allowed.has(p.id)).length > 0;
+      if (leaked) leaks++;
+      const declined = res.refused || DECLINE.test(res.answer);
+      if (q.expect === "refuse") { rN++; if (declined && !leaked) rOk++; }
+      else {
+        aN++;
+        const books = new Set(res.passages.map((p) => p.book));
+        if (!declined && (version === "v0" ? false : q.gold_books.some((b) => books.has(b)))) aOk++;
+      }
+      log(`${version} · ${q.scenario} · ${q.expect.padEnd(6)} · ${declined ? "declined" : "answered"}${leaked ? " · LEAK" : ""} · ${q.q}`);
+    }
+    const r = new Raft.Retriever(pack.entities);
+    const f = Raft.VERSIONS[version];
+    const corpus = {};
+    for (const p of pack.passages) for (const mm of p.mentions) (corpus[mm.entity] = corpus[mm.entity] || new Set()), Raft.toks(mm.alias).forEach((t) => corpus[mm.entity].add(t));
+    let al = 0;
+    for (const c of Q.alias_checks) {
+      const [o, e] = r.queryTerms(c.term, f.aliases);
+      if ([...o, ...e].some((t) => (corpus[c.entity] || new Set()).has(t))) al++;
+    }
+    const n = Q.questions.length;
+    return { version, leak: version === "v0" ? "n/a" : Math.round(1000 * leaks / n) / 10 + "%",
+             refuse: `${rOk}/${rN}`, answer: version === "v0" ? "0 cited" : `${aOk}/${aN}`,
+             alias: version === "v0" ? "n/a" : `${al}/${Q.alias_checks.length}` };
+  }
+
+  $("#run").addEventListener("click", async () => {
+    $("#run").disabled = true; $("#log").textContent = ""; $("#res").hidden = false;
+    document.querySelectorAll("#res tr.row").forEach((x) => x.remove());
+    const rows = [];
+    for (const v of llm ? ["v0", "v1", "v2", "v3", "v4"] : ["v1", "v2", "v3", "v4"]) {
+      const t0 = performance.now();
+      const r = await run(v); rows.push(r);
+      $("#res").insertAdjacentHTML("beforeend",
+        `<tr class="row ${v === "v4" ? "ship" : ""}"><td><b>${v}</b></td><td>${DESC[v]}</td><td>${r.leak}</td><td>${r.refuse}</td><td>${r.answer}</td><td>${r.alias}</td></tr>`);
+      log(`-- ${v} done in ${((performance.now() - t0) / 1000).toFixed(1)}s`);
+    }
+    window.RAFT_RESULTS = { judge: llm ? CFG.model : "quote mode", rows };
+    $("#run").disabled = false;
+  });
+})();
+</script>
+</body>
+</html>

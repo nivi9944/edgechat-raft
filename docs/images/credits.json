@@ -1,0 +1,71 @@
+{
+  "troy": {
+    "file": "troy.jpg",
+    "source": "cached",
+    "license": "",
+    "artist": ""
+  },
+  "ithaca": {
+    "file": "ithaca.jpg",
+    "source": "File:Vathy Town Hall, Ithaca (island), Greece.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Liilia Moroz"
+  },
+  "olympus": {
+    "file": "olympus.jpg",
+    "source": "File:Refuge Giosos Apostolidis Olympus National Park Greece.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "kallerna"
+  },
+  "pylos": {
+    "file": "pylos.jpg",
+    "source": "File:Navarino Bay (Palace of Nestor view) (2).jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Peulle"
+  },
+  "sparta": {
+    "file": "sparta.jpg",
+    "source": "File:View of Mount Taygetus from the ruins of the ancient theatre of Sparta on 15 May 2019.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "George E. Koronaios"
+  },
+  "pillars": {
+    "file": "pillars.jpg",
+    "source": "File:Rock of Gibraltar northwest.jpg",
+    "license": "Public domain",
+    "artist": "Gibnews.net"
+  },
+  "polyphemus_art": {
+    "file": "polyphemus_art.jpg",
+    "source": "File:Guido Reni - Polyphemus - Google Art Project.jpg",
+    "license": "Public domain",
+    "artist": "Guido Reni",
+    "credit": "Guido Reni, c. 1639 (public domain)"
+  },
+  "quarrel_art": {
+    "file": "quarrel_art.jpg",
+    "source": "File:William Page - Quarrel of Achilles and Agamemnon - 1984.153.1 - Smithsonian American Art Museum.jpg",
+    "license": "Public domain",
+    "artist": "William Page",
+    "credit": "G. B. Gaulli, 17th c. (public domain)"
+  },
+  "gaeta": {
+    "file": "gaeta.jpg",
+    "source": "File:At Monte Orlando, Gaeta, LT, Lazio, Italy - panoramio.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "trolvag"
+  },
+  "flaxman_ship": {
+    "file": "flaxman_ship.jpg",
+    "source": "File:The Iliad and Odyssey of Homer, Engraved From the Compositions of John Flaxman, Sculptor, Rome MET figure 63R1 24G.jpg",
+    "license": "CC0",
+    "artist": "Homer / John Flaxman Jr. / Tommaso Piroli"
+  },
+  "dore_ulysses": {
+    "file": "dore_ulysses.jpg",
+    "source": "File:Inferno Canto 26 (148619124).jpg",
+    "license": "Public domain",
+    "artist": "Gustave Dor\u00e9",
+    "credit": "Gustave Dore, 1861 (public domain)"
+  }
+}
