@@ -1,0 +1,88 @@
+{
+  "_comment": "Place cards bundled with the book packs. Images resolved from Wikimedia Commons at pack-build time and stored locally; cards work fully offline. certainty: real | debated | mythical. Facts are deliberately short and sourced from the card itself, not generated at runtime.",
+  "cards": [
+    {
+      "entity": "troy", "certainty": "real",
+      "title": "Troy — a real hill in Turkey",
+      "facts": [
+        "The ruins of Troy stand at Hisarlik in north-west Turkey, excavated since the 1870s.",
+        "Nine cities were built on top of each other here across 3,500 years.",
+        "A UNESCO World Heritage Site since 1998 — you can walk its walls today."
+      ],
+      "commons_titles": ["File:Walls of Troy (1).jpg", "File:Troia2010.JPG", "File:Ruins of Troy 01.jpg"],
+      "commons_search": "Troy Hisarlik walls ruins"
+    },
+    {
+      "entity": "ithaca", "certainty": "debated",
+      "title": "Ithaca — probably this island",
+      "facts": [
+        "The Greek island of Ithaki is the traditional identification of Homer's Ithaca.",
+        "Scholars still argue: some place Homer's description better on neighbouring Kefalonia.",
+        "Either way, an island of this name has been inhabited since the Bronze Age."
+      ],
+      "commons_titles": ["File:Ithaki 2.jpg", "File:Vathy Ithaca.jpg", "File:Ithaca Greece.jpg"],
+      "commons_search": "Ithaca island Greece Vathy"
+    },
+    {
+      "entity": "olympus", "certainty": "real",
+      "title": "Mount Olympus — Greece's highest peak",
+      "facts": [
+        "A real mountain, 2,917 m, on the border of Thessaly and Macedonia.",
+        "Its summit was first climbed (on record) only in 1913.",
+        "The ancient Greeks placed the halls of the gods above its cloud line."
+      ],
+      "commons_titles": ["File:Mount Olympus (Greece).jpg", "File:Olympus Mytikas.jpg"],
+      "commons_search": "Mount Olympus Greece peak"
+    },
+    {
+      "entity": "pylos", "certainty": "real",
+      "title": "Pylos — Nestor's sandy kingdom",
+      "facts": [
+        "Pylos sits on Navarino Bay in the south-west Peloponnese.",
+        "A Mycenaean palace dug up nearby in 1939 is known as the 'Palace of Nestor'.",
+        "Clay tablets found there are among the oldest readable European writing."
+      ],
+      "commons_titles": ["File:Pylos aerial.jpg", "File:Palace of Nestor 2.jpg", "File:View of Pylos.jpg"],
+      "commons_search": "Pylos Navarino bay Greece"
+    },
+    {
+      "entity": "sparta", "certainty": "real",
+      "title": "Sparta — Menelaus' city",
+      "facts": [
+        "Ancient Sparta lies in the Eurotas valley under the Taygetus mountains.",
+        "Unlike Athens it built few monuments; its ruins are modest and open to walk.",
+        "The modern town of Sparti was founded on the site in 1834."
+      ],
+      "commons_titles": ["File:Sparta ruins.jpg", "File:Ancient Sparta theater.jpg"],
+      "commons_search": "ancient Sparta theatre ruins Taygetus"
+    },
+    {
+      "entity": "gaeta", "certainty": "real",
+      "title": "Gaeta — Circe's coast, by name",
+      "facts": [
+        "Gaeta is a real promontory town between Rome and Naples.",
+        "Virgil says Aeneas named it after his nurse Caieta — Dante leans on that line.",
+        "The nearby Monte Circeo headland is the traditional 'island' of Circe."
+      ],
+      "commons_titles": ["File:Gaeta panorama.jpg", "File:Gaeta e Monte Orlando.jpg"],
+      "commons_search": "Gaeta Italy coast panorama"
+    },
+    {
+      "entity": "pillars", "certainty": "real",
+      "title": "The Pillars of Hercules — the Strait of Gibraltar",
+      "facts": [
+        "The 'pillars' are the Rock of Gibraltar and Jebel Musa, facing across the strait.",
+        "For ancient sailors this was the official edge of the known world.",
+        "Dante has Ulysses sail past them — the trespass that ends his story."
+      ],
+      "commons_titles": ["File:Rock of Gibraltar northwest.jpg", "File:Strait of Gibraltar.jpg"],
+      "commons_search": "Rock of Gibraltar strait"
+    }
+  ],
+  "illustrations": [
+    {"id": "dore_ulysses",   "use": "inferno link card",  "commons_titles": ["File:Gustave Doré - Dante Alighieri - Inferno - Plate 65 (Canto XXVI - Ulysses and Diomed).jpg"], "commons_search": "Dore Inferno Canto 26 Ulysses Diomed flame", "credit": "Gustave Doré, 1861 (public domain)"},
+    {"id": "polyphemus_art", "use": "odyssey link card",  "commons_titles": ["File:Guido Reni - Polyphemus - Google Art Project.jpg"], "commons_search": "Polyphemus Guido Reni painting", "credit": "Guido Reni, c. 1639 (public domain)"},
+    {"id": "quarrel_art",    "use": "iliad link card",    "commons_titles": ["File:Giovanni Battista Gaulli - The Quarrel between Achilles and Agamemnon.jpg"], "commons_search": "Quarrel Achilles Agamemnon painting", "credit": "G. B. Gaulli, 17th c. (public domain)"},
+    {"id": "flaxman_ship",   "use": "odyssey cover",      "commons_titles": ["File:Odyssey-Flaxman-1.jpg"], "commons_search": "Flaxman Odyssey plate Minerva", "credit": "John Flaxman, 1805 (public domain)"}
+  ]
+}

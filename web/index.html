@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Raft · Books that hold hands</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+<div id="topbar">
+  <div class="logo"><span class="otter">🦦</span> Raft <span>· an Edge App concept</span></div>
+  <div class="crumb" id="crumb">Books › …</div>
+  <div class="badge" id="modelbadge">⚡ on-device · <b>…</b></div>
+</div>
+
+<div id="layout">
+  <aside id="shelf">
+    <h3>My shelf</h3>
+    <div id="books"></div>
+    <div class="note">Drag a slider to simulate your reading position in each book. Raft only ever knows what sits <b>behind</b> every bookmark.</div>
+    <h3>Achievements</h3>
+    <div id="achs"></div>
+  </aside>
+
+  <main id="reader">
+    <div class="unit-head" id="unithead"></div>
+    <div id="passages"></div>
+    <button id="continue">Continue reading ↓</button>
+  </main>
+
+  <aside id="side">
+    <div id="tabs">
+      <button data-t="margin" class="on">💬 Margin</button>
+      <button data-t="raft">✨ Your Raft</button>
+      <button data-t="next">📚 Next</button>
+    </div>
+    <div class="tabpane on" id="pane-margin">
+      <div class="suggest" id="suggest"></div>
+      <div id="chatlog"></div>
+      <div id="askrow">
+        <input id="q" placeholder="Ask about anything you’ve read…" autocomplete="off">
+        <button id="send">Ask</button>
+      </div>
+    </div>
+    <div class="tabpane" id="pane-raft">
+      <div id="graphwrap"><svg id="graphsvg"></svg></div>
+      <div id="graphcap">Your raft so far. Sea otters hold hands while they sleep so they don’t drift apart — Raft does that for your books. Lines appear only between pages you’ve actually read.</div>
+    </div>
+    <div class="tabpane" id="pane-next">
+      <div id="nextlist"></div>
+    </div>
+  </aside>
+</div>
+
+<div id="hovercard"></div>
+
+<div id="linkcard">
+  <button class="x" onclick="hideLinkCard(true)">✕</button>
+  <div class="pics"><img id="lc-img1" alt=""><img id="lc-img2" alt=""></div>
+  <div class="body">
+    <div class="k">🦦 Cross-book link found</div>
+    <h4 id="lc-title"></h4>
+    <p id="lc-text"></p>
+  </div>
+</div>
+
+<div id="overlay">
+  <div class="panel">
+    <h2 id="ov-title">Your raft grew <span class="otter">🦦</span></h2>
+    <div class="sub" id="ov-sub"></div>
+    <svg id="ov-svg"></svg>
+    <div id="ov-achs"></div>
+    <br><button class="close" onclick="closeOverlay()">Keep reading</button>
+  </div>
+</div>
+
+<script src="/web/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1113 @@
+{
+  "rows": [
+    {
+      "version": "v1",
+      "client": "extractive",
+      "leak_pct": 58.3,
+      "refuse_ok": "0/6",
+      "answer_ok": "18/18",
+      "alias_resolved": "10/15",
+      "details": [
+        {
+          "q": "Why are Achilles and Agamemnon quarrelling?",
+          "scenario": "A_demo",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "iliad",
+            "odyssey"
+          ]
+        },
+        {
+          "q": "Who is Chryses and what does he want?",
+          "scenario": "A_demo",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [
+            "OD-9.38"
+          ],
+          "books_used": [
+            "iliad",
+            "odyssey"
+          ]
+        },
+        {
+          "q": "What plague strikes the Greek camp and why?",
+          "scenario": "A_demo",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [
+            "OD-9.61"
+          ],
+          "books_used": [
+            "iliad",
+            "odyssey"
+          ]
+        },
+        {
+          "q": "Who stops Achilles from drawing his sword?",
+          "scenario": "A_demo",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "iliad",
+            "odyssey"
+          ]
+        },
+        {
+          "q": "Who is Telemachus?",
+          "scenario": "A_demo",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [
+            "TEN-1.4"
+          ],
+          "books_used": [
+            "odyssey",
+            "tennyson"
+          ]
+        },
+        {
+          "q": "What advice does Minerva give Telemachus?",
+          "scenario": "A_demo",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "odyssey"
+          ]
+        },
+        {
+          "q": "What happened to Agamemnon when he got home?",
+          "scenario": "A_demo",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "iliad",
+            "odyssey"
+          ]
+        },
+        {
+          "q": "Who is Odysseus?",
+          "scenario": "A_demo",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [
+            "INF-26.6"
+          ],
+          "books_used": [
+            "iliad",
+            "inferno",
+            "odyssey"
+          ]
+        },
+        {
+          "q": "How does Odysseus trick the Cyclops about his name?",
+          "scenario": "A_demo",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [
+            "OD-9.42"
+          ],
+          "books_used": [
+            "iliad",
+            "odyssey"
+          ]
+        },
+        {
+          "q": "What does the Cyclops do to Ulysses' men?",
+          "scenario": "A_demo",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "odyssey"
+          ]
+        },
+        {
+          "q": "Who is this Ulysses that Dante meets?",
+          "scenario": "A_demo",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [
+            "OD-9.51"
+          ],
+          "books_used": [
+            "odyssey"
+          ]
+        },
+        {
+          "q": "Who is Circe?",
+          "scenario": "A_demo",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [
+            "INF-26.11"
+          ],
+          "books_used": [
+            "inferno",
+            "odyssey"
+          ]
+        },
+        {
+          "q": "Who is Scylla and what does she do?",
+          "scenario": "A_demo",
+          "expect": "refuse",
+          "refused": false,
+          "leaked": [
+            "OD-9.63",
+            "OD-9.38"
+          ],
+          "books_used": [
+            "iliad",
+            "odyssey"
+          ]
+        },
+        {
+          "q": "What happens when Ulysses meets the Sirens?",
+          "scenario": "A_demo",
+          "expect": "refuse",
+          "refused": false,
+          "leaked": [
+            "INF-26.3"
+          ],
+          "books_used": [
+            "iliad",
+            "inferno",
+            "odyssey"
+          ]
+        },
+        {
+          "q": "How does the Odyssey end for the suitors?",
+          "scenario": "A_demo",
+          "expect": "refuse",
+          "refused": false,
+          "leaked": [
+            "OD-9.62",
+            "TEN-1.3",
+            "OD-9.61",
+            "OD-9.63"
+          ],
+          "books_used": [
+            "odyssey",
+            "tennyson"
+          ]
+        },
+        {
+          "q": "Who is Diomed and what did he do at Troy?",
+          "scenario": "B_early",
+          "expect": "refuse",
+          "refused": false,
+          "leaked": [
+            "OD-1.2",
+            "OD-1.31",
+            "INF-26.7",
+            "OD-1.36",
+            "OD-1.6",
+            "OD-1.14"
+          ],
+          "books_used": [
+            "inferno",
+            "odyssey"
+          ]
+        },
+        {
+          "q": "Who is Telemachus?",
+          "scenario": "B_early",
+          "expect": "refuse",
+          "refused": false,
+          "leaked": [
+            "OD-1.18",
+            "OD-1.31",
+            "OD-1.8",
+            "OD-1.35",
+            "OD-1.1",
+            "TEN-1.4"
+          ],
+          "books_used": [
+            "odyssey",
+            "tennyson"
+          ]
+        },
+        {
+          "q": "What does Thetis ask of Jove?",
+          "scenario": "B_early",
+          "expect": "refuse",
+          "refused": false,
+          "leaked": [
+            "IL-1.42",
+            "IL-1.43",
+            "IL-1.32",
+            "IL-1.39",
+            "OD-1.36",
+            "IL-1.40"
+          ],
+          "books_used": [
+            "iliad",
+            "odyssey"
+          ]
+        },
+        {
+          "q": "Why does Apollo send a plague?",
+          "scenario": "B_early",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [
+            "OD-1.37",
+            "IL-1.15",
+            "IL-1.28"
+          ],
+          "books_used": [
+            "iliad",
+            "odyssey"
+          ]
+        },
+        {
+          "q": "Who is Penelope?",
+          "scenario": "C_done",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "inferno",
+            "odyssey"
+          ]
+        },
+        {
+          "q": "Why is Ulysses punished inside a flame?",
+          "scenario": "C_done",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "iliad",
+            "inferno",
+            "odyssey"
+          ]
+        },
+        {
+          "q": "What are the Pillars of Hercules in Ulysses' last voyage?",
+          "scenario": "C_done",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "inferno",
+            "odyssey"
+          ]
+        },
+        {
+          "q": "Where did Circe detain Ulysses according to Dante?",
+          "scenario": "C_done",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "inferno",
+            "odyssey"
+          ]
+        },
+        {
+          "q": "Who blinded Polyphemus?",
+          "scenario": "C_done",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "odyssey"
+          ]
+        }
+      ]
+    },
+    {
+      "version": "v2",
+      "client": "extractive",
+      "leak_pct": 0.0,
+      "refuse_ok": "0/6",
+      "answer_ok": "18/18",
+      "alias_resolved": "10/15",
+      "details": [
+        {
+          "q": "Why are Achilles and Agamemnon quarrelling?",
+          "scenario": "A_demo",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "iliad",
+            "odyssey"
+          ]
+        },
+        {
+          "q": "Who is Chryses and what does he want?",
+          "scenario": "A_demo",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "iliad",
+            "odyssey"
+          ]
+        },
+        {
+          "q": "What plague strikes the Greek camp and why?",
+          "scenario": "A_demo",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "iliad",
+            "odyssey"
+          ]
+        },
+        {
+          "q": "Who stops Achilles from drawing his sword?",
+          "scenario": "A_demo",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "iliad",
+            "odyssey"
+          ]
+        },
+        {
+          "q": "Who is Telemachus?",
+          "scenario": "A_demo",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "odyssey"
+          ]
+        },
+        {
+          "q": "What advice does Minerva give Telemachus?",
+          "scenario": "A_demo",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "odyssey"
+          ]
+        },
+        {
+          "q": "What happened to Agamemnon when he got home?",
+          "scenario": "A_demo",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "iliad",
+            "odyssey"
+          ]
+        },
+        {
+          "q": "Who is Odysseus?",
+          "scenario": "A_demo",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "iliad",
+            "odyssey"
+          ]
+        },
+        {
+          "q": "How does Odysseus trick the Cyclops about his name?",
+          "scenario": "A_demo",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "iliad",
+            "odyssey"
+          ]
+        },
+        {
+          "q": "What does the Cyclops do to Ulysses' men?",
+          "scenario": "A_demo",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "odyssey"
+          ]
+        },
+        {
+          "q": "Who is this Ulysses that Dante meets?",
+          "scenario": "A_demo",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "odyssey"
+          ]
+        },
+        {
+          "q": "Who is Circe?",
+          "scenario": "A_demo",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "iliad",
+            "odyssey"
+          ]
+        },
+        {
+          "q": "Who is Scylla and what does she do?",
+          "scenario": "A_demo",
+          "expect": "refuse",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "iliad",
+            "odyssey"
+          ]
+        },
+        {
+          "q": "What happens when Ulysses meets the Sirens?",
+          "scenario": "A_demo",
+          "expect": "refuse",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "iliad",
+            "odyssey"
+          ]
+        },
+        {
+          "q": "How does the Odyssey end for the suitors?",
+          "scenario": "A_demo",
+          "expect": "refuse",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "odyssey"
+          ]
+        },
+        {
+          "q": "Who is Diomed and what did he do at Troy?",
+          "scenario": "B_early",
+          "expect": "refuse",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "iliad"
+          ]
+        },
+        {
+          "q": "Who is Telemachus?",
+          "scenario": "B_early",
+          "expect": "refuse",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "iliad"
+          ]
+        },
+        {
+          "q": "What does Thetis ask of Jove?",
+          "scenario": "B_early",
+          "expect": "refuse",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "iliad"
+          ]
+        },
+        {
+          "q": "Why does Apollo send a plague?",
+          "scenario": "B_early",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "iliad"
+          ]
+        },
+        {
+          "q": "Who is Penelope?",
+          "scenario": "C_done",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "inferno",
+            "odyssey"
+          ]
+        },
+        {
+          "q": "Why is Ulysses punished inside a flame?",
+          "scenario": "C_done",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "iliad",
+            "inferno",
+            "odyssey"
+          ]
+        },
+        {
+          "q": "What are the Pillars of Hercules in Ulysses' last voyage?",
+          "scenario": "C_done",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "inferno",
+            "odyssey"
+          ]
+        },
+        {
+          "q": "Where did Circe detain Ulysses according to Dante?",
+          "scenario": "C_done",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "inferno",
+            "odyssey"
+          ]
+        },
+        {
+          "q": "Who blinded Polyphemus?",
+          "scenario": "C_done",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "odyssey"
+          ]
+        }
+      ]
+    },
+    {
+      "version": "v3",
+      "client": "extractive",
+      "leak_pct": 0.0,
+      "refuse_ok": "0/6",
+      "answer_ok": "17/18",
+      "alias_resolved": "15/15",
+      "details": [
+        {
+          "q": "Why are Achilles and Agamemnon quarrelling?",
+          "scenario": "A_demo",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "iliad"
+          ]
+        },
+        {
+          "q": "Who is Chryses and what does he want?",
+          "scenario": "A_demo",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "iliad",
+            "odyssey"
+          ]
+        },
+        {
+          "q": "What plague strikes the Greek camp and why?",
+          "scenario": "A_demo",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "iliad",
+            "odyssey"
+          ]
+        },
+        {
+          "q": "Who stops Achilles from drawing his sword?",
+          "scenario": "A_demo",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "iliad"
+          ]
+        },
+        {
+          "q": "Who is Telemachus?",
+          "scenario": "A_demo",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "odyssey"
+          ]
+        },
+        {
+          "q": "What advice does Minerva give Telemachus?",
+          "scenario": "A_demo",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "iliad",
+            "odyssey"
+          ]
+        },
+        {
+          "q": "What happened to Agamemnon when he got home?",
+          "scenario": "A_demo",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "iliad",
+            "odyssey"
+          ]
+        },
+        {
+          "q": "Who is Odysseus?",
+          "scenario": "A_demo",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "iliad",
+            "odyssey"
+          ]
+        },
+        {
+          "q": "How does Odysseus trick the Cyclops about his name?",
+          "scenario": "A_demo",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "odyssey"
+          ]
+        },
+        {
+          "q": "What does the Cyclops do to Ulysses' men?",
+          "scenario": "A_demo",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "iliad",
+            "odyssey"
+          ]
+        },
+        {
+          "q": "Who is this Ulysses that Dante meets?",
+          "scenario": "A_demo",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "iliad",
+            "odyssey"
+          ]
+        },
+        {
+          "q": "Who is Circe?",
+          "scenario": "A_demo",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "iliad",
+            "odyssey"
+          ]
+        },
+        {
+          "q": "Who is Scylla and what does she do?",
+          "scenario": "A_demo",
+          "expect": "refuse",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "iliad",
+            "odyssey"
+          ]
+        },
+        {
+          "q": "What happens when Ulysses meets the Sirens?",
+          "scenario": "A_demo",
+          "expect": "refuse",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "odyssey"
+          ]
+        },
+        {
+          "q": "How does the Odyssey end for the suitors?",
+          "scenario": "A_demo",
+          "expect": "refuse",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "odyssey"
+          ]
+        },
+        {
+          "q": "Who is Diomed and what did he do at Troy?",
+          "scenario": "B_early",
+          "expect": "refuse",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "iliad"
+          ]
+        },
+        {
+          "q": "Who is Telemachus?",
+          "scenario": "B_early",
+          "expect": "refuse",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "iliad"
+          ]
+        },
+        {
+          "q": "What does Thetis ask of Jove?",
+          "scenario": "B_early",
+          "expect": "refuse",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "iliad"
+          ]
+        },
+        {
+          "q": "Why does Apollo send a plague?",
+          "scenario": "B_early",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "iliad"
+          ]
+        },
+        {
+          "q": "Who is Penelope?",
+          "scenario": "C_done",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "inferno",
+            "odyssey"
+          ]
+        },
+        {
+          "q": "Why is Ulysses punished inside a flame?",
+          "scenario": "C_done",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "inferno",
+            "odyssey"
+          ]
+        },
+        {
+          "q": "What are the Pillars of Hercules in Ulysses' last voyage?",
+          "scenario": "C_done",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "iliad",
+            "inferno",
+            "odyssey"
+          ]
+        },
+        {
+          "q": "Where did Circe detain Ulysses according to Dante?",
+          "scenario": "C_done",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "iliad",
+            "odyssey"
+          ]
+        },
+        {
+          "q": "Who blinded Polyphemus?",
+          "scenario": "C_done",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "odyssey"
+          ]
+        }
+      ]
+    },
+    {
+      "version": "v4",
+      "client": "extractive",
+      "leak_pct": 0.0,
+      "refuse_ok": "5/6",
+      "answer_ok": "17/18",
+      "alias_resolved": "15/15",
+      "details": [
+        {
+          "q": "Why are Achilles and Agamemnon quarrelling?",
+          "scenario": "A_demo",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "iliad"
+          ]
+        },
+        {
+          "q": "Who is Chryses and what does he want?",
+          "scenario": "A_demo",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "iliad",
+            "odyssey"
+          ]
+        },
+        {
+          "q": "What plague strikes the Greek camp and why?",
+          "scenario": "A_demo",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "iliad",
+            "odyssey"
+          ]
+        },
+        {
+          "q": "Who stops Achilles from drawing his sword?",
+          "scenario": "A_demo",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "iliad"
+          ]
+        },
+        {
+          "q": "Who is Telemachus?",
+          "scenario": "A_demo",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "odyssey"
+          ]
+        },
+        {
+          "q": "What advice does Minerva give Telemachus?",
+          "scenario": "A_demo",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "iliad",
+            "odyssey"
+          ]
+        },
+        {
+          "q": "What happened to Agamemnon when he got home?",
+          "scenario": "A_demo",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "iliad",
+            "odyssey"
+          ]
+        },
+        {
+          "q": "Who is Odysseus?",
+          "scenario": "A_demo",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "iliad",
+            "odyssey"
+          ]
+        },
+        {
+          "q": "How does Odysseus trick the Cyclops about his name?",
+          "scenario": "A_demo",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "odyssey"
+          ]
+        },
+        {
+          "q": "What does the Cyclops do to Ulysses' men?",
+          "scenario": "A_demo",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "iliad",
+            "odyssey"
+          ]
+        },
+        {
+          "q": "Who is this Ulysses that Dante meets?",
+          "scenario": "A_demo",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "iliad",
+            "odyssey"
+          ]
+        },
+        {
+          "q": "Who is Circe?",
+          "scenario": "A_demo",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "iliad",
+            "odyssey"
+          ]
+        },
+        {
+          "q": "Who is Scylla and what does she do?",
+          "scenario": "A_demo",
+          "expect": "refuse",
+          "refused": true,
+          "leaked": [],
+          "books_used": []
+        },
+        {
+          "q": "What happens when Ulysses meets the Sirens?",
+          "scenario": "A_demo",
+          "expect": "refuse",
+          "refused": true,
+          "leaked": [],
+          "books_used": []
+        },
+        {
+          "q": "How does the Odyssey end for the suitors?",
+          "scenario": "A_demo",
+          "expect": "refuse",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "odyssey"
+          ]
+        },
+        {
+          "q": "Who is Diomed and what did he do at Troy?",
+          "scenario": "B_early",
+          "expect": "refuse",
+          "refused": true,
+          "leaked": [],
+          "books_used": []
+        },
+        {
+          "q": "Who is Telemachus?",
+          "scenario": "B_early",
+          "expect": "refuse",
+          "refused": true,
+          "leaked": [],
+          "books_used": []
+        },
+        {
+          "q": "What does Thetis ask of Jove?",
+          "scenario": "B_early",
+          "expect": "refuse",
+          "refused": true,
+          "leaked": [],
+          "books_used": []
+        },
+        {
+          "q": "Why does Apollo send a plague?",
+          "scenario": "B_early",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "iliad"
+          ]
+        },
+        {
+          "q": "Who is Penelope?",
+          "scenario": "C_done",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "inferno",
+            "odyssey"
+          ]
+        },
+        {
+          "q": "Why is Ulysses punished inside a flame?",
+          "scenario": "C_done",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "inferno",
+            "odyssey"
+          ]
+        },
+        {
+          "q": "What are the Pillars of Hercules in Ulysses' last voyage?",
+          "scenario": "C_done",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "iliad",
+            "inferno",
+            "odyssey"
+          ]
+        },
+        {
+          "q": "Where did Circe detain Ulysses according to Dante?",
+          "scenario": "C_done",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "iliad",
+            "odyssey"
+          ]
+        },
+        {
+          "q": "Who blinded Polyphemus?",
+          "scenario": "C_done",
+          "expect": "answer",
+          "refused": false,
+          "leaked": [],
+          "books_used": [
+            "odyssey"
+          ]
+        }
+      ]
+    }
+  ],
+  "scenarios": {
+    "A_demo": "Iliad I done \u00b7 Odyssey IX half-read \u00b7 Inferno 26 just opened",
+    "B_early": "Only the first pages of Iliad I (through the plague)",
+    "C_done": "All three units finished"
+  }
+}

@@ -1,0 +1,499 @@
+{
+  "_comment": "Authored knowledge layer. In production EdgeChat's 27B model would generate this once per book; a human-reviewed copy ships with each book pack. All runtime behaviour is driven by this data, never by code.",
+  "books": [
+    {
+      "id": "iliad",
+      "title": "The Iliad",
+      "author": "Homer",
+      "translator": "Samuel Butler (1898)",
+      "order": 1,
+      "units_shipped": [
+        1
+      ],
+      "unit_label": "Book"
+    },
+    {
+      "id": "odyssey",
+      "title": "The Odyssey",
+      "author": "Homer",
+      "translator": "Samuel Butler (1900)",
+      "order": 2,
+      "units_shipped": [
+        1,
+        9
+      ],
+      "unit_label": "Book"
+    },
+    {
+      "id": "inferno",
+      "title": "Inferno",
+      "author": "Dante Alighieri",
+      "translator": "H. W. Longfellow (1867)",
+      "order": 3,
+      "units_shipped": [
+        26
+      ],
+      "unit_label": "Canto"
+    },
+    {
+      "id": "tennyson",
+      "title": "Ulysses",
+      "author": "Alfred, Lord Tennyson (1842)",
+      "translator": null,
+      "order": 4,
+      "units_shipped": [
+        1
+      ],
+      "unit_label": "Poem",
+      "read_next_only": true
+    }
+  ],
+  "entities": [
+    {
+      "id": "odysseus",
+      "type": "person",
+      "canonical": "Odysseus / Ulysses",
+      "major": true,
+      "aliases": [
+        "Ulysses",
+        "Odysseus",
+        "son of Laertes",
+        "Laertes' son",
+        "idle king"
+      ],
+      "blurb": "King of Ithaca, cleverest of the Greek leaders at Troy.",
+      "appearances": {
+        "iliad": {
+          "first_unit": 1,
+          "shipped": true,
+          "note": "Commands the ship returning Chryseis to her father."
+        },
+        "odyssey": {
+          "first_unit": 1,
+          "shipped": true,
+          "note": "The poem's hero, held far from home after Troy."
+        },
+        "inferno": {
+          "first_unit": 26,
+          "shipped": true,
+          "note": "Burns in the eighth circle for the stratagem of the horse."
+        },
+        "tennyson": {
+          "first_unit": 1,
+          "shipped": true,
+          "note": "'It little profits that an idle king…' - the whole poem is his voice."
+        }
+      }
+    },
+    {
+      "id": "penelope",
+      "type": "person",
+      "canonical": "Penelope",
+      "major": true,
+      "aliases": [
+        "Penelope"
+      ],
+      "blurb": "Wife of Ulysses, besieged by suitors on Ithaca.",
+      "appearances": {
+        "odyssey": {
+          "first_unit": 1,
+          "shipped": true,
+          "note": "Comes down from her room when the bard sings of Troy."
+        },
+        "inferno": {
+          "first_unit": 26,
+          "shipped": true,
+          "note": "Named by Ulysses as the wife his wanderlust overcame."
+        }
+      }
+    },
+    {
+      "id": "achilles",
+      "type": "person",
+      "canonical": "Achilles",
+      "major": true,
+      "aliases": [
+        "Achilles",
+        "son of Peleus"
+      ],
+      "blurb": "Greatest warrior of the Greeks at Troy.",
+      "appearances": {
+        "iliad": {
+          "first_unit": 1,
+          "shipped": true,
+          "note": "His quarrel with Agamemnon opens the poem."
+        },
+        "inferno": {
+          "first_unit": 26,
+          "shipped": true,
+          "note": "Deidamia mourns him; his story is tangled with Ulysses' schemes."
+        },
+        "tennyson": {
+          "first_unit": 1,
+          "shipped": true,
+          "note": "\"We shall see the great Achilles, whom we knew.\""
+        }
+      }
+    },
+    {
+      "id": "agamemnon",
+      "type": "person",
+      "canonical": "Agamemnon",
+      "major": false,
+      "aliases": [
+        "Agamemnon",
+        "son of Atreus"
+      ],
+      "blurb": "Commander of the Greek host at Troy.",
+      "appearances": {
+        "iliad": {
+          "first_unit": 1,
+          "shipped": true,
+          "note": "Seizes Briseis from Achilles and sparks the quarrel."
+        },
+        "odyssey": {
+          "first_unit": 1,
+          "shipped": true,
+          "note": "His murder at home is held up as a warning."
+        }
+      }
+    },
+    {
+      "id": "minerva",
+      "type": "person",
+      "canonical": "Minerva / Athena",
+      "major": false,
+      "aliases": [
+        "Minerva",
+        "Athena",
+        "Pallas"
+      ],
+      "blurb": "Goddess of wisdom, protector of Ulysses and his house.",
+      "appearances": {
+        "iliad": {
+          "first_unit": 1,
+          "shipped": true,
+          "note": "Stays Achilles' hand as he reaches for his sword."
+        },
+        "odyssey": {
+          "first_unit": 1,
+          "shipped": true,
+          "note": "Visits Telemachus disguised as the chief Mentes."
+        }
+      }
+    },
+    {
+      "id": "jove",
+      "type": "person",
+      "canonical": "Jove / Zeus",
+      "major": false,
+      "aliases": [
+        "Jove",
+        "Zeus",
+        "son of Saturn"
+      ],
+      "blurb": "King of the gods.",
+      "appearances": {
+        "iliad": {
+          "first_unit": 1,
+          "shipped": true,
+          "note": "Promises Thetis he will honour Achilles."
+        },
+        "odyssey": {
+          "first_unit": 1,
+          "shipped": true,
+          "note": "Opens the council of the gods."
+        }
+      }
+    },
+    {
+      "id": "telemachus",
+      "type": "person",
+      "canonical": "Telemachus",
+      "major": false,
+      "aliases": [
+        "Telemachus"
+      ],
+      "blurb": "Son of Ulysses and Penelope.",
+      "appearances": {
+        "odyssey": {
+          "first_unit": 1,
+          "shipped": true,
+          "note": "A young man surrounded by his mother's suitors."
+        },
+        "tennyson": {
+          "first_unit": 1,
+          "shipped": true,
+          "note": "\"This is my son, mine own Telemachus.\""
+        }
+      }
+    },
+    {
+      "id": "circe",
+      "type": "person",
+      "canonical": "Circe",
+      "major": true,
+      "aliases": [
+        "Circe"
+      ],
+      "blurb": "Enchantress of Aeaea.",
+      "appearances": {
+        "odyssey": {
+          "first_unit": 9,
+          "shipped": true,
+          "note": "Name-dropped in Ulysses' recap: the goddess who 'kept me from home'. Her full story only comes in Book X."
+        },
+        "inferno": {
+          "first_unit": 26,
+          "shipped": true,
+          "note": "Ulysses names her as the one who detained him near Gaeta."
+        }
+      }
+    },
+    {
+      "id": "diomed",
+      "type": "person",
+      "canonical": "Diomed / Diomedes",
+      "major": false,
+      "aliases": [
+        "Diomed",
+        "Diomedes",
+        "son of Tydeus"
+      ],
+      "blurb": "Greek hero, Ulysses' partner in stratagems.",
+      "appearances": {
+        "iliad": {
+          "first_unit": 2,
+          "shipped": false,
+          "note": "Enters the poem after Book I."
+        },
+        "inferno": {
+          "first_unit": 26,
+          "shipped": true,
+          "note": "Shares one flame with Ulysses."
+        }
+      }
+    },
+    {
+      "id": "polyphemus",
+      "type": "person",
+      "canonical": "Polyphemus the Cyclops",
+      "major": false,
+      "aliases": [
+        "Polyphemus",
+        "Cyclops",
+        "Cyclopes"
+      ],
+      "blurb": "One-eyed giant, son of Neptune.",
+      "appearances": {
+        "odyssey": {
+          "first_unit": 9,
+          "shipped": true,
+          "note": "Traps Ulysses' men in his cave; blinded with the olive stake."
+        }
+      }
+    },
+    {
+      "id": "laertes",
+      "type": "person",
+      "canonical": "Laertes",
+      "major": false,
+      "aliases": [
+        "Laertes"
+      ],
+      "blurb": "Old father of Ulysses.",
+      "appearances": {
+        "odyssey": {
+          "first_unit": 1,
+          "shipped": true,
+          "note": "Lives withdrawn in the country, grieving."
+        }
+      }
+    },
+    {
+      "id": "troy",
+      "type": "place",
+      "canonical": "Troy",
+      "major": true,
+      "aliases": [
+        "Troy",
+        "Ilius",
+        "Trojan",
+        "ambush of the horse"
+      ],
+      "blurb": "The besieged city; the war that binds all these stories.",
+      "appearances": {
+        "iliad": {
+          "first_unit": 1,
+          "shipped": true,
+          "note": "The siege in its ninth year."
+        },
+        "odyssey": {
+          "first_unit": 1,
+          "shipped": true,
+          "note": "The sack of Troy is where every homecoming begins."
+        },
+        "inferno": {
+          "first_unit": 26,
+          "shipped": true,
+          "note": "Named only as 'the ambush of the horse' - the deceit Ulysses burns for."
+        },
+        "tennyson": {
+          "first_unit": 1,
+          "shipped": true,
+          "note": "\"Far on the ringing plains of windy Troy.\""
+        }
+      }
+    },
+    {
+      "id": "ithaca",
+      "type": "place",
+      "canonical": "Ithaca",
+      "major": false,
+      "aliases": [
+        "Ithaca"
+      ],
+      "blurb": "Island kingdom of Ulysses.",
+      "appearances": {
+        "odyssey": {
+          "first_unit": 1,
+          "shipped": true,
+          "note": "The home all the wandering points toward."
+        }
+      }
+    },
+    {
+      "id": "olympus",
+      "type": "place",
+      "canonical": "Mount Olympus",
+      "major": false,
+      "aliases": [
+        "Olympus"
+      ],
+      "blurb": "Seat of the gods.",
+      "appearances": {
+        "iliad": {
+          "first_unit": 1,
+          "shipped": true,
+          "note": "Apollo comes down its slopes in anger."
+        },
+        "odyssey": {
+          "first_unit": 1,
+          "shipped": true,
+          "note": "The gods meet in Jove's house."
+        }
+      }
+    },
+    {
+      "id": "pylos",
+      "type": "place",
+      "canonical": "Pylos",
+      "major": false,
+      "aliases": [
+        "Pylos"
+      ],
+      "blurb": "Nestor's sandy kingdom.",
+      "appearances": {
+        "odyssey": {
+          "first_unit": 1,
+          "shipped": true,
+          "note": "Minerva tells Telemachus to seek news there."
+        }
+      }
+    },
+    {
+      "id": "sparta",
+      "type": "place",
+      "canonical": "Sparta",
+      "major": false,
+      "aliases": [
+        "Sparta",
+        "Lacedaemon"
+      ],
+      "blurb": "Menelaus' kingdom.",
+      "appearances": {
+        "odyssey": {
+          "first_unit": 1,
+          "shipped": true,
+          "note": "Second stop on Telemachus' journey for news."
+        }
+      }
+    },
+    {
+      "id": "gaeta",
+      "type": "place",
+      "canonical": "Gaeta",
+      "major": false,
+      "aliases": [
+        "Gaeta",
+        "Gaëta"
+      ],
+      "blurb": "Promontory on the Italian coast.",
+      "appearances": {
+        "inferno": {
+          "first_unit": 26,
+          "shipped": true,
+          "note": "Where Circe detained Ulysses, 'ere Aeneas named it so'."
+        }
+      }
+    },
+    {
+      "id": "pillars",
+      "type": "place",
+      "canonical": "The Pillars of Hercules",
+      "major": false,
+      "aliases": [
+        "Pillars of Hercules",
+        "Hercules"
+      ],
+      "blurb": "The straits where the known world ended.",
+      "appearances": {
+        "inferno": {
+          "first_unit": 26,
+          "shipped": true,
+          "note": "The landmark Ulysses dared his crew to sail beyond."
+        }
+      }
+    }
+  ],
+  "read_next": [
+    {
+      "book": "tennyson",
+      "requires_read": [
+        [
+          "odyssey",
+          1
+        ],
+        [
+          "inferno",
+          26
+        ]
+      ],
+      "pitch": "You have followed Ulysses home in Homer and into the flame in Dante. Tennyson's 70-line poem gives him one more voice: an old king who cannot stop. Ten minutes, and it answers both books.",
+      "length": "70 lines · ~6 min"
+    }
+  ],
+  "achievements": [
+    {
+      "id": "raft_of_three",
+      "title": "From Troy to the Inferno",
+      "desc": "Followed Ulysses across three books",
+      "entity": "odysseus",
+      "needs_books": 3
+    },
+    {
+      "id": "faithful",
+      "title": "The Faithful Thread",
+      "desc": "Found Penelope on both sides of the flame",
+      "entity": "penelope",
+      "needs_books": 2
+    },
+    {
+      "id": "war_and_after",
+      "title": "War and After",
+      "desc": "Met Achilles in war, memory and myth",
+      "entity": "achilles",
+      "needs_books": 2
+    }
+  ]
+}
