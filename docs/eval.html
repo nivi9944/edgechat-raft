@@ -45,7 +45,7 @@
     v1: "Retrieval over every passage, no gate",
     v2: "Spoiler gate before retrieval, per book",
     v3: "+ alias table (Odysseus = Ulysses)",
-    v4: "+ citation check and honest refusals (ships)",
+    v4: "+ citation check and refusals (ships)",
   };
   function bms(raw) {
     const out = {};
@@ -95,13 +95,13 @@
 
   $("#run").addEventListener("click", async () => {
     $("#run").disabled = true; $("#log").textContent = ""; $("#res").hidden = false;
-    document.querySelectorAll("#res tr.row").forEach((x) => x.remove());
+    document.querySelectorAll("#res tr.rrow").forEach((x) => x.remove());
     const rows = [];
     for (const v of llm ? ["v0", "v1", "v2", "v3", "v4"] : ["v1", "v2", "v3", "v4"]) {
       const t0 = performance.now();
       const r = await run(v); rows.push(r);
       $("#res").insertAdjacentHTML("beforeend",
-        `<tr class="row ${v === "v4" ? "ship" : ""}"><td><b>${v}</b></td><td>${DESC[v]}</td><td>${r.leak}</td><td>${r.refuse}</td><td>${r.answer}</td><td>${r.alias}</td></tr>`);
+        `<tr class="rrow ${v === "v4" ? "ship" : ""}"><td><b>${v}</b></td><td>${DESC[v]}</td><td>${r.leak}</td><td>${r.refuse}</td><td>${r.answer}</td><td>${r.alias}</td></tr>`);
       log(`-- ${v} done in ${((performance.now() - t0) / 1000).toFixed(1)}s`);
     }
     window.RAFT_RESULTS = { judge: llm ? CFG.model : "quote mode", rows };
