@@ -45,9 +45,9 @@ class Margin:
                 l = st["locked"][0]
                 book = self.pack.books[l["book"]]["title"]
                 unit = self.pack.books[l["book"]]["unit_label"]
-                return (f"{e['canonical'].split(' / ')[0]} hasn't entered your reading yet - "
+                return (f"{e['canonical'].split(' / ')[0]} hasn't entered your reading yet. "
                         f"they appear later, in {book} ({unit} {l['unit']}). "
-                        f"Keep reading and Margin will catch you up, spoiler-free.")
+                        f"Keep reading and Margin catches you up, spoiler-free.")
         return None
 
     def uncovered_proper_nouns(self, question: str, pool: list):
@@ -77,8 +77,8 @@ class Margin:
             if hint or missing:
                 return {"answer": hint or
                         (f"{', '.join(missing)} ha{'s' if len(missing) == 1 else 've'}n't entered "
-                         f"your reading yet. Margin only speaks from the pages behind your "
-                         f"bookmarks - no spoilers, no guesses."),
+                         f"your reading yet. Margin only answers from the pages behind your "
+                         f"bookmarks, so nothing gets spoiled."),
                         "version": version, "passages": [], "citations": [],
                         "invalid_citations": [], "refused": True}
         if f["retrieval"]:
@@ -97,7 +97,7 @@ class Margin:
             if refused or (cited and all(c in invalid for c in cited)) or (used and not cited and not refused):
                 hint = self.locked_hint(question, bookmarks)
                 text = hint or ("That isn't in the pages you've read yet. "
-                                "Margin only speaks from your reading - no spoilers, no guesses.")
+                                "Margin only answers from your reading, so it will not guess.")
                 refused = True
                 invalid = []
             elif invalid:

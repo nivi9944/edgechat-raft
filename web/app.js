@@ -136,7 +136,7 @@ async function renderReader() {
   S.page = await API(`/api/page?book=${book}&unit=${unit}&bm=${bmParam()}`);
   const meta = S.books.find((b) => b.id === book);
   $("#crumb").textContent = `Books › ${meta.title} › ${meta.unit_label} ${unit}`;
-  $("#unithead").innerHTML = `<div class="k">${meta.author}</div><h1>${meta.title} — ${meta.unit_label} ${unit}</h1>
+  $("#unithead").innerHTML = `<div class="k">${meta.author}</div><h1>${meta.title} · ${meta.unit_label} ${unit}</h1>
     <div class="tr">${meta.translator || ""} · public domain · pack built offline</div>`;
   const bm = S.bookmarks[book];
   const wrap = $("#passages"); wrap.innerHTML = "";
@@ -186,10 +186,10 @@ function showHover(el, e) {
     }
     if (lockOther.length && !metOther.length) {
       const l = lockOther[0];
-      html += `<div class="lockline">🔒 <b>No spoilers.</b> ${st.canonical.split(" / ")[0]} appears later, in ${l.book_title}${l.unit_label ? " (" + l.unit_label + ")" : ""} — beyond your bookmark. Raft will connect this the moment you get there.</div>`;
+      html += `<div class="lockline">🔒 <b>No spoilers.</b> ${st.canonical.split(" / ")[0]} appears later, in ${l.book_title}${l.unit_label ? " (" + l.unit_label + ")" : ""}, past your bookmark. Raft connects the thread the moment you get there.</div>`;
     } else if (lockOther.length) {
       const l = lockOther[0];
-      html += `<div class="lockline">🔒 Also appears in ${l.book_title}${l.unit_label ? " (" + l.unit_label + ")" : ""}, past your bookmark — locked for now.</div>`;
+      html += `<div class="lockline">🔒 Also appears in ${l.book_title}${l.unit_label ? " (" + l.unit_label + ")" : ""}, past your bookmark, so that thread stays locked for now.</div>`;
     }
     html += "</div>";
   }
@@ -229,7 +229,7 @@ let lcTimer = null;
 function showLinkCard(st, met, curBook) {
   $("#lc-img1").src = `/images/${BOOK_ART[met.book] || "flaxman_ship"}.jpg`;
   $("#lc-img2").src = `/images/${BOOK_ART[curBook] || "dore_ulysses"}.jpg`;
-  $("#lc-title").textContent = `${st.canonical.split(" / ")[0]} — you know ${st.type === "place" ? "this place" : "them"} already`;
+  $("#lc-title").textContent = `You already know ${st.canonical.split(" / ")[0]}`;
   $("#lc-text").textContent = `${met.book_title}, ${met.unit_label}: ${met.note} Here ${st.type === "place" ? "it" : "the same " + (st.type === "place" ? "place" : "figure")} surfaces again. Two books, one thread.`;
   S.pendingFlash = st.id;
   $("#linkcard").classList.add("show");
@@ -245,7 +245,7 @@ function hideLinkCard(flash) {
 /* ---------------- constellation ---------------- */
 function hubPositions(w, h) {
   const ids = S.books.filter((b) => !b.read_next_only).map((b) => b.id);
-  const cx = w / 2, cy = h / 2 - 8, R = Math.min(w, h) / 2.9;
+  const cx = w / 2, cy = h / 2 - 8, R = Math.min(w, h) / 3.3;
   const pos = {};
   ids.forEach((id, i) => {
     const a = -Math.PI / 2 + (i * 2 * Math.PI) / ids.length;
@@ -254,27 +254,47 @@ function hubPositions(w, h) {
   return pos;
 }
 function drawGraph(svg, g, highlight) {
-  const w = svg.clientWidth || 560, h = svg.clientHeight || 320;
+  const r0 = svg.getBoundingClientRect();
+  const w = Math.max(360, r0.width || svg.clientWidth || 560);
+  const h = Math.max(320, r0.height || svg.clientHeight || 360);
   svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
   svg.innerHTML = "";
+  const cx = w / 2, cy = h / 2;
   const hubs = hubPositions(w, h);
   const multi = g.nodes.filter((n) => n.books.length > 1);
-  const single = g.nodes.filter((n) => n.books.length === 1);
-  const place = (n, i, arr) => {
+  let single = g.nodes.filter((n) => n.books.length === 1);
+  // keep the map readable: majors + first few minors per book
+  const perBook = {};
+  single = single.filter((n) => {
+    const b = n.books[0];
+    perBook[b] = (perBook[b] || 0) + 1;
+    return n.major || perBook[b] <= 5;
+  });
+  const nodePos = {};
+  // multi-book nodes: midpoint of their hubs, spread sideways
+  multi.forEach((n, i) => {
     const pts = n.books.map((b) => hubs[b]).filter(Boolean);
     let x = pts.reduce((s, p) => s + p.x, 0) / pts.length;
     let y = pts.reduce((s, p) => s + p.y, 0) / pts.length;
-    if (n.books.length === 1) { // fan singles around their hub
-      const a = (i / Math.max(1, arr.length)) * 2 * Math.PI;
-      x += 46 * Math.cos(a); y += 46 * Math.sin(a);
-    } else { x += (i % 3 - 1) * 34; y += (Math.floor(i / 3) % 3 - 1) * 26; }
-    return { x, y };
-  };
-  const nodePos = {};
-  multi.forEach((n, i) => (nodePos[n.id] = place(n, i, multi)));
+    const off = (i - (multi.length - 1) / 2);
+    nodePos[n.id] = { x: x + off * 26, y: y + (i % 2 ? 24 : -24) };
+  });
+  // single-book nodes: fan on the OUTER side of their hub (away from centre)
   const byBook = {};
   single.forEach((n) => (byBook[n.books[0]] = [...(byBook[n.books[0]] || []), n]));
-  for (const b in byBook) byBook[b].forEach((n, i) => (nodePos[n.id] = place(n, i, byBook[b])));
+  for (const b in byBook) {
+    const hub = hubs[b]; if (!hub) continue;
+    const base = Math.atan2(hub.y - cy, hub.x - cx);
+    const arr = byBook[b];
+    arr.forEach((n, i) => {
+      const a = base + (i - (arr.length - 1) / 2) * 0.55;
+      nodePos[n.id] = { x: hub.x + 78 * Math.cos(a), y: hub.y + 78 * Math.sin(a) };
+    });
+  }
+  for (const id in nodePos) { // keep labels inside the canvas
+    nodePos[id].x = Math.min(w - 46, Math.max(46, nodePos[id].x));
+    nodePos[id].y = Math.min(h - 26, Math.max(30, nodePos[id].y));
+  }
   let edges = "", nodes = "", hubsSvg = "";
   for (const n of g.nodes) {
     for (const b of n.books) {
@@ -324,7 +344,7 @@ async function chapterEnd() {
   await renderGraph(null);
   const got = achievedNow();
   const newly = S.achievements.filter((a) => got.has(a.id));
-  $("#ov-title").innerHTML = 'Chapter complete — your raft grew <span class="otter">🦦</span>';
+  $("#ov-title").innerHTML = 'Chapter complete. Your raft grew <span class="otter">🦦</span>';
   $("#ov-sub").textContent = "Every line below is a thread Raft can now follow for you, spoiler-free.";
   drawGraph($("#ov-svg"), S.graph, null);
   $("#ov-achs").innerHTML = newly.map((a) => `<span class="ach-pop">🏅 ${a.title}</span>`).join("");
@@ -386,7 +406,7 @@ async function renderNext() {
     const m = s.book_meta;
     return `<div class="rn ${s.unlocked ? "" : "locked"}">
       <div class="len">${s.unlocked ? "🦦 UNLOCKED FOR YOU" : "🔒 Keep reading to unlock"} · ${s.length}</div>
-      <h4>${m.title} — ${m.author}</h4><p>${s.pitch}</p></div>`;
+      <h4>${m.title} · ${m.author}</h4><p>${s.pitch}</p></div>`;
   }).join("") || '<div class="rn"><p>Suggestions appear as your raft grows.</p></div>';
 }
 

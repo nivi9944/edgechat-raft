@@ -32,6 +32,7 @@ POEM_BOOKS = {"inferno", "tennyson"}
 
 
 def clean(text: str) -> str:
+    text = re.sub(r"\b([A-Z]) ([A-Z]{3,})", r"\1\2", text)  # drop-cap artifacts
     for m in FOOTER_MARKERS:
         i = text.find(m)
         if i > 200:

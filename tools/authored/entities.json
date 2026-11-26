@@ -81,7 +81,7 @@
         "tennyson": {
           "first_unit": 1,
           "shipped": true,
-          "note": "'It little profits that an idle king…' - the whole poem is his voice."
+          "note": "'It little profits that an idle king…'. The whole poem is his voice."
         }
       }
     },
@@ -336,7 +336,7 @@
         "inferno": {
           "first_unit": 26,
           "shipped": true,
-          "note": "Named only as 'the ambush of the horse' - the deceit Ulysses burns for."
+          "note": "Named only as 'the ambush of the horse', the deceit Ulysses burns for."
         },
         "tennyson": {
           "first_unit": 1,

@@ -3,7 +3,7 @@
     {
       "version": "v1",
       "client": "extractive",
-      "leak_pct": 58.3,
+      "leak_pct": 50.0,
       "refuse_ok": "0/6",
       "answer_ok": "18/18",
       "alias_resolved": "10/15",
@@ -95,12 +95,9 @@
           "scenario": "A_demo",
           "expect": "answer",
           "refused": false,
-          "leaked": [
-            "INF-26.6"
-          ],
+          "leaked": [],
           "books_used": [
             "iliad",
-            "inferno",
             "odyssey"
           ]
         },
@@ -133,9 +130,11 @@
           "expect": "answer",
           "refused": false,
           "leaked": [
-            "OD-9.51"
+            "OD-9.51",
+            "INF-26.5"
           ],
           "books_used": [
+            "inferno",
             "odyssey"
           ]
         },
@@ -145,7 +144,7 @@
           "expect": "answer",
           "refused": false,
           "leaked": [
-            "INF-26.11"
+            "INF-26.9"
           ],
           "books_used": [
             "inferno",
@@ -171,12 +170,9 @@
           "scenario": "A_demo",
           "expect": "refuse",
           "refused": false,
-          "leaked": [
-            "INF-26.3"
-          ],
+          "leaked": [],
           "books_used": [
             "iliad",
-            "inferno",
             "odyssey"
           ]
         },
@@ -203,8 +199,8 @@
           "refused": false,
           "leaked": [
             "OD-1.2",
+            "INF-26.5",
             "OD-1.31",
-            "INF-26.7",
             "OD-1.36",
             "OD-1.6",
             "OD-1.14"
@@ -592,7 +588,7 @@
       "client": "extractive",
       "leak_pct": 0.0,
       "refuse_ok": "0/6",
-      "answer_ok": "17/18",
+      "answer_ok": "15/18",
       "alias_resolved": "15/15",
       "details": [
         {
@@ -812,7 +808,7 @@
           "refused": false,
           "leaked": [],
           "books_used": [
-            "inferno",
+            "iliad",
             "odyssey"
           ]
         },
@@ -824,7 +820,6 @@
           "leaked": [],
           "books_used": [
             "iliad",
-            "inferno",
             "odyssey"
           ]
         },
@@ -856,7 +851,7 @@
       "client": "extractive",
       "leak_pct": 0.0,
       "refuse_ok": "5/6",
-      "answer_ok": "17/18",
+      "answer_ok": "15/18",
       "alias_resolved": "15/15",
       "details": [
         {
@@ -1065,7 +1060,7 @@
           "refused": false,
           "leaked": [],
           "books_used": [
-            "inferno",
+            "iliad",
             "odyssey"
           ]
         },
@@ -1077,7 +1072,6 @@
           "leaked": [],
           "books_used": [
             "iliad",
-            "inferno",
             "odyssey"
           ]
         },
