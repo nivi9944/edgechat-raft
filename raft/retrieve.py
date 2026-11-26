@@ -18,23 +18,29 @@ def toks(s: str):
 
 class Retriever:
     def __init__(self, entities: dict):
-        # alias token -> set of sibling alias tokens (same entity)
+        # alias token -> sibling NAME tokens of the same entity. Only
+        # capitalised single words qualify ("Odysseus", "Laertes"), never
+        # common words from descriptive aliases ("idle king" adds nothing
+        # but noise to a search).
         self.expand: dict[str, set] = {}
         for e in entities.values():
             bag = set()
             for a in e["aliases"]:
-                bag.update(toks(a))
+                for word in a.split():
+                    if word[:1].isupper() and len(word) >= 4:
+                        bag.update(toks(word))
             for t in bag:
-                self.expand.setdefault(t, set()).update(bag)
+                self.expand.setdefault(t, set()).update(bag - {t})
 
     def query_terms(self, question: str, aliases_on: bool):
+        """Returns (original_terms, expansion_terms)."""
         terms = toks(question)
         if not aliases_on:
-            return terms
-        out = list(terms)
+            return terms, []
+        extra = set()
         for t in terms:
-            out.extend(self.expand.get(t, ()))
-        return out
+            extra.update(self.expand.get(t, ()))
+        return terms, list(extra - set(terms))
 
     def search(self, question: str, passages: list, k: int = 6, aliases_on: bool = True):
         if not passages:
@@ -45,16 +51,17 @@ class Retriever:
             df.update(set(d))
         N = len(docs)
         avgdl = sum(len(d) for d in docs) / N
-        q = self.query_terms(question, aliases_on)
+        orig, extra = self.query_terms(question, aliases_on)
+        weighted = [(t, 1.0) for t in set(orig)] + [(t, 0.55) for t in extra]
         scored = []
         for p, d in zip(passages, docs):
             tf = Counter(d)
             s = 0.0
-            for t in set(q):
+            for t, wgt in weighted:
                 if t not in tf:
                     continue
                 idf = math.log(1 + (N - df[t] + 0.5) / (df[t] + 0.5))
-                s += idf * tf[t] * 2.2 / (tf[t] + 1.2 * (0.25 + 0.75 * len(d) / avgdl))
+                s += wgt * idf * tf[t] * 2.2 / (tf[t] + 1.2 * (0.25 + 0.75 * len(d) / avgdl))
             if s > 0:
                 scored.append((s, p))
         scored.sort(key=lambda x: -x[0])

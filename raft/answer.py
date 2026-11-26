@@ -61,7 +61,8 @@ class Margin:
         for w in re.findall(r"\b[A-Z][a-z]{2,}\b", question):
             if w in self.meta_words:
                 continue
-            terms = set(self.retriever.query_terms(w, aliases_on=True))
+            o, e = self.retriever.query_terms(w, aliases_on=True)
+            terms = set(o) | set(e)
             if not (terms & corpus):
                 out.append(w)
         return out

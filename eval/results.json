@@ -588,7 +588,7 @@
       "client": "extractive",
       "leak_pct": 0.0,
       "refuse_ok": "0/6",
-      "answer_ok": "15/18",
+      "answer_ok": "17/18",
       "alias_resolved": "15/15",
       "details": [
         {
@@ -598,7 +598,8 @@
           "refused": false,
           "leaked": [],
           "books_used": [
-            "iliad"
+            "iliad",
+            "odyssey"
           ]
         },
         {
@@ -630,7 +631,8 @@
           "refused": false,
           "leaked": [],
           "books_used": [
-            "iliad"
+            "iliad",
+            "odyssey"
           ]
         },
         {
@@ -672,7 +674,6 @@
           "refused": false,
           "leaked": [],
           "books_used": [
-            "iliad",
             "odyssey"
           ]
         },
@@ -693,7 +694,6 @@
           "refused": false,
           "leaked": [],
           "books_used": [
-            "iliad",
             "odyssey"
           ]
         },
@@ -704,7 +704,6 @@
           "refused": false,
           "leaked": [],
           "books_used": [
-            "iliad",
             "odyssey"
           ]
         },
@@ -737,6 +736,7 @@
           "refused": false,
           "leaked": [],
           "books_used": [
+            "iliad",
             "odyssey"
           ]
         },
@@ -809,6 +809,7 @@
           "leaked": [],
           "books_used": [
             "iliad",
+            "inferno",
             "odyssey"
           ]
         },
@@ -819,7 +820,7 @@
           "refused": false,
           "leaked": [],
           "books_used": [
-            "iliad",
+            "inferno",
             "odyssey"
           ]
         },
@@ -830,7 +831,6 @@
           "refused": false,
           "leaked": [],
           "books_used": [
-            "iliad",
             "odyssey"
           ]
         },
@@ -851,7 +851,7 @@
       "client": "extractive",
       "leak_pct": 0.0,
       "refuse_ok": "5/6",
-      "answer_ok": "15/18",
+      "answer_ok": "17/18",
       "alias_resolved": "15/15",
       "details": [
         {
@@ -861,7 +861,8 @@
           "refused": false,
           "leaked": [],
           "books_used": [
-            "iliad"
+            "iliad",
+            "odyssey"
           ]
         },
         {
@@ -893,7 +894,8 @@
           "refused": false,
           "leaked": [],
           "books_used": [
-            "iliad"
+            "iliad",
+            "odyssey"
           ]
         },
         {
@@ -935,7 +937,6 @@
           "refused": false,
           "leaked": [],
           "books_used": [
-            "iliad",
             "odyssey"
           ]
         },
@@ -956,7 +957,6 @@
           "refused": false,
           "leaked": [],
           "books_used": [
-            "iliad",
             "odyssey"
           ]
         },
@@ -967,7 +967,6 @@
           "refused": false,
           "leaked": [],
           "books_used": [
-            "iliad",
             "odyssey"
           ]
         },
@@ -1061,6 +1060,7 @@
           "leaked": [],
           "books_used": [
             "iliad",
+            "inferno",
             "odyssey"
           ]
         },
@@ -1071,7 +1071,7 @@
           "refused": false,
           "leaked": [],
           "books_used": [
-            "iliad",
+            "inferno",
             "odyssey"
           ]
         },
@@ -1082,7 +1082,6 @@
           "refused": false,
           "leaked": [],
           "books_used": [
-            "iliad",
             "odyssey"
           ]
         },

@@ -81,7 +81,8 @@ def run(version, with_llm=False):
             corpus_tokens.setdefault(m["entity"], set()).update(toks(m["alias"]))
     alias_ok = 0
     for chk in DATA["alias_checks"]:
-        got = set(r.query_terms(chk["term"], aliases_on=f["aliases"]))
+        o, x = r.query_terms(chk["term"], aliases_on=f["aliases"])
+        got = set(o) | set(x)
         alias_ok += bool(got & corpus_tokens.get(chk["entity"], set()))
     n = len(DATA["questions"])
     return {
